@@ -1,26 +1,765 @@
-@import "tailwindcss";
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Space+Grotesk:wght@700&family=Outfit:wght@800&family=Borel&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Borel&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+@import "tailwindcss";
+/* SocialSync minimal earthy palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --beige-50: #f7f3ee;
+  --beige-100: #efe7db;
+  --beige-200: #e4d7c6;
+  --beige-300: #d8c4ac;
+  --beige-400: #caaa92;
+  --brown-500: #8a6a4a;
+  --brown-600: #6f553c;
+  --brown-700: #584331;
+  --ink: #1a1a1a;
+  --ink-2: #0f0f0f;
+  --sand: var(--beige-50);
+  --paper: var(--beige-100);
+  --accent: var(--brown-500);
+  --accent-2: var(--brown-600);
+  --foreground: var(--ink);
+  --background: var(--sand);
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #6b6b6b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--ink-2);
+    --foreground: #ece7df;
+    --accent: #b7906e;
+    --accent-2: #a17d5e;
   }
 }
 
+/* Line clamp utility */
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  
+}
+
+/* Soft gradient background with subtle texture */
+html, body {
+  height: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(1400px 1000px at 75% 15%, rgba(202, 170, 146, 0.12), transparent 70%),
+              radial-gradient(1000px 1000px at 15% 25%, rgba(232, 220, 206, 0.25), transparent 65%),
+              radial-gradient(800px 800px at 50% 80%, rgba(199, 164, 134, 0.08), transparent 60%),
+              linear-gradient(180deg, var(--sand), var(--paper));
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Floating micro dots background */
+.bg-dots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.4;
+}
+
+/* Professional typography enhancements */
+.text-display {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-heading {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+
+/* Gradient emphasis for typed words */
+.gradient-word {
+  background: linear-gradient(90deg, #8a6a4a, #caaa92);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom brand name styling */
+.brand-name {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.05em;
+}
+
+/* Borel font styling */
+.font-borel {
+  font-family: 'Borel', cursive;
+}
+
+.font-newsreader {
+  font-family: 'Newsreader', serif;
+}
+
+/* SF Pro font styling */
+.font-sf-pro {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Apply SF Pro to all elements except Borel labels */
+html, body, h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, select, label, li, td, th {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.font-borel,
+.font-borel * {
+  font-family: 'Borel', cursive !important;
+}
+
+/* Subheading entrance animation */
+.subheading-entrance {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: subheadingEntrance 0.8s ease-out 0.8s forwards;
+}
+
+@keyframes subheadingEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: brightness(1.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0);
+    scale: 1.02;
+    filter: brightness(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow: none;
+    filter: brightness(1);
+  }
+}
+
+.text-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.text-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Enhanced button styles */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-2);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(138, 106, 74, 0.3);
+}
+
+/* Typed.js cursor styling */
+.typed-cursor {
+  color: var(--accent);
+  font-weight: 300;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Smooth typing transition effects */
+.typed-fade {
+  opacity: 1;
+  transform: translateY(0px);
+  transition: opacity 0s ease, transform 0.1s ease;
+}
+
+.typed-fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Enhanced typing container */
+.typing-container {
+  position: relative;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.typing-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.typing-line.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.typing-line.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* Floating bubble animations */
+@keyframes float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(2px, -3px) scale(1.05); }
+  50% { transform: translate(-1px, -2px) scale(0.98); }
+  75% { transform: translate(3px, 1px) scale(1.02); }
+}
+
+@keyframes float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-2px, 2px) scale(1.03); }
+  66% { transform: translate(1px, -1px) scale(0.97); }
+}
+
+@keyframes float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(1px, -2px) scale(1.04); }
+  40% { transform: translate(-1px, 1px) scale(0.99); }
+  60% { transform: translate(2px, 2px) scale(1.01); }
+  80% { transform: translate(-2px, -1px) scale(0.98); }
+}
+
+@keyframes float-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-1px, 2px) scale(1.02); }
+}
+
+@keyframes float-5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(2px, 1px) scale(1.03); }
+  70% { transform: translate(-1px, -2px) scale(0.97); }
+}
+
+/* Floating text animations */
+@keyframes float-text-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1px, -2px); }
+}
+
+@keyframes float-text-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-1px, 2px); }
+}
+
+@keyframes float-text-3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2px, 1px); }
+}
+
+@keyframes float-text-4 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-2px, -1px); }
+}
+
+/* Apply animations */
+.floating-bubble-1 {
+  animation: float-1 6s ease-in-out infinite;
+}
+
+.floating-bubble-2 {
+  animation: float-2 8s ease-in-out infinite;
+}
+
+.floating-bubble-3 {
+  animation: float-3 7s ease-in-out infinite;
+}
+
+.floating-bubble-4 {
+  animation: float-4 5s ease-in-out infinite;
+}
+
+.floating-bubble-5 {
+  animation: float-5 9s ease-in-out infinite;
+}
+
+.floating-text-1 {
+  animation: float-text-1 4s ease-in-out infinite;
+}
+
+.floating-text-2 {
+  animation: float-text-2 5s ease-in-out infinite;
+}
+
+.floating-text-3 {
+  animation: float-text-3 6s ease-in-out infinite;
+}
+
+.floating-text-4 {
+  animation: float-text-4 4.5s ease-in-out infinite;
+}
+
+/* Expand/Contract animations for bubbles */
+@keyframes expand-contract-1 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes expand-contract-2 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes expand-contract-3 {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.25); }
+  50% { transform: scale(1.15); }
+  75% { transform: scale(1.3); }
+}
+
+@keyframes expand-contract-4 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes expand-contract-5 {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.2); }
+  40% { transform: scale(1.35); }
+  60% { transform: scale(1.1); }
+  80% { transform: scale(1.25); }
+}
+
+@keyframes expand-contract-text-1 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes expand-contract-text-2 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes expand-contract-text-3 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes expand-contract-text-4 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* Apply expand/contract animations */
+.expand-contract-bubble-1 {
+  animation: expand-contract-1 3.8s ease-in-out infinite;
+}
+
+.expand-contract-bubble-2 {
+  animation: expand-contract-2 4.8s ease-in-out infinite;
+}
+
+.expand-contract-bubble-3 {
+  animation: expand-contract-3 4.2s ease-in-out infinite;
+}
+
+.expand-contract-bubble-4 {
+  animation: expand-contract-4 3.2s ease-in-out infinite;
+}
+
+.expand-contract-bubble-5 {
+  animation: expand-contract-5 5.2s ease-in-out infinite;
+}
+
+.expand-contract-text-1 {
+  animation: expand-contract-text-1 3.8s ease-in-out infinite;
+}
+
+.expand-contract-text-2 {
+  animation: expand-contract-text-2 4.2s ease-in-out infinite;
+}
+
+.expand-contract-text-3 {
+  animation: expand-contract-text-3 3.2s ease-in-out infinite;
+}
+
+.expand-contract-text-4 {
+  animation: expand-contract-text-4 4.6s ease-in-out infinite;
+}
+
+/* Movement animations for all bubbles */
+@keyframes move-bubble-1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(5px, -3px); }
+  50% { transform: translate(-3px, 5px); }
+  75% { transform: translate(3px, 2px); }
+}
+
+@keyframes move-bubble-2 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-4px, 2px); }
+  66% { transform: translate(2px, -4px); }
+}
+
+@keyframes move-bubble-3 {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(2px, -3px); }
+  40% { transform: translate(-3px, 2px); }
+  60% { transform: translate(4px, 3px); }
+  80% { transform: translate(-2px, -3px); }
+}
+
+@keyframes move-bubble-4 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-3px, 4px); }
+}
+
+@keyframes move-bubble-5 {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(5px, 2px); }
+  70% { transform: translate(-3px, -4px); }
+}
+
+@keyframes move-bubble-6 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -4px); }
+  75% { transform: translate(-4px, 3px); }
+}
+
+@keyframes move-bubble-7 {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(4px, -2px); }
+  80% { transform: translate(-2px, 4px); }
+}
+
+@keyframes move-bubble-8 {
+  0%, 100% { transform: translate(0, 0); }
+  60% { transform: translate(-4px, 2px); }
+}
+
+@keyframes move-bubble-9 {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(3px, 4px); }
+  70% { transform: translate(-3px, -3px); }
+}
+
+/* Apply movement animations */
+.move-bubble-1 {
+  animation: move-bubble-1 5s ease-in-out infinite;
+}
+
+.move-bubble-2 {
+  animation: move-bubble-2 6s ease-in-out infinite;
+}
+
+.move-bubble-3 {
+  animation: move-bubble-3 4.5s ease-in-out infinite;
+}
+
+.move-bubble-4 {
+  animation: move-bubble-4 7s ease-in-out infinite;
+}
+
+.move-bubble-5 {
+  animation: move-bubble-5 5.5s ease-in-out infinite;
+}
+
+.move-bubble-6 {
+  animation: move-bubble-6 6.5s ease-in-out infinite;
+}
+
+.move-bubble-7 {
+  animation: move-bubble-7 4.8s ease-in-out infinite;
+}
+
+.move-bubble-8 {
+  animation: move-bubble-8 7.2s ease-in-out infinite;
+}
+
+.move-bubble-9 {
+  animation: move-bubble-9 5.8s ease-in-out infinite;
+}
+
+/* Cursor trail blending */
+.mix-screen {
+  mix-blend-mode: screen;
+}
+
+/* Section reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee base styles */
+.marquee {
+  display: flex;
+  gap: 48px;
+  white-space: nowrap;
+}
+.marquee > * {
+  flex: 0 0 auto;
+}
+
+/* Smooth scrolling for Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+html.lenis body {
+  overflow: hidden;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Custom float animation for slider */
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) scale(1); 
+  }
+  25% { 
+    transform: translateY(-8px) scale(1.02); 
+  }
+  50% { 
+    transform: translateY(-12px) scale(1.01); 
+  }
+  75% { 
+    transform: translateY(-6px) scale(1.03); 
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Slider transition animations */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    filter: blur(8px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.95) translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+    filter: blur(8px);
+  }
+}
+
+.slide-enter {
+  animation: slideIn 0.8s ease-out forwards;
+}
+
+.slide-exit {
+  animation: slideOut 0.6s ease-in forwards;
+}
+
+/* Bento Box Animations */
+
+
+/* Bento hover effects */
+@keyframes bentoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.bento-card:hover {
+  animation: bentoFloat 2s ease-in-out infinite;
+}
+
+/* Gradient shimmer effect */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+.shimmer-effect {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Particle animations for bento boxes */
+@keyframes particleFloat1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(5px, -5px) scale(1.1);
+  }
+  50% {
+    transform: translate(-3px, -8px) scale(0.9);
+  }
+  75% {
+    transform: translate(-5px, 3px) scale(1.05);
+  }
+}
+
+@keyframes particleFloat2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-4px, 4px) scale(1.2);
+  }
+  66% {
+    transform: translate(6px, -3px) scale(0.8);
+  }
+}
+
+@keyframes particleFloat3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  20% {
+    transform: translate(3px, -6px) scale(1.15);
+  }
+  40% {
+    transform: translate(-2px, 2px) scale(0.85);
+  }
+  60% {
+    transform: translate(4px, 4px) scale(1.05);
+  }
+  80% {
+    transform: translate(-3px, -2px) scale(0.95);
+  }
+}
+
+/* Staggered animation delays */
+.animate-delay-1 {
+  animation-delay: 0.3s;
+}
+
+.animate-delay-2 {
+  animation-delay: 0.6s;
+}
+
+.animate-delay-3 {
+  animation-delay: 0.9s;
+}
+
+/* Multi-image float variations */
+@keyframes float-left {
+  0%, 100% { 
+    transform: translateY(0px) scale(1) rotate(-2deg); 
+  }
+  25% { 
+    transform: translateY(-6px) scale(1.02) rotate(-1deg); 
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.01) rotate(-3deg); 
+  }
+  75% { 
+    transform: translateY(-4px) scale(1.03) rotate(-1deg); 
+  }
+}
+
+@keyframes float-center {
+  0%, 100% { 
+    transform: translateY(0px) scale(1) rotate(0deg); 
+  }
+  25% { 
+    transform: translateY(-8px) scale(1.02) rotate(1deg); 
+  }
+  50% { 
+    transform: translateY(-12px) scale(1.01) rotate(0deg); 
+  }
+  75% { 
+    transform: translateY(-6px) scale(1.03) rotate(-1deg); 
+  }
+}
+
+@keyframes float-right {
+  0%, 100% { 
+    transform: translateY(0px) scale(1) rotate(2deg); 
+  }
+  25% { 
+    transform: translateY(-7px) scale(1.02) rotate(3deg); 
+  }
+  50% { 
+    transform: translateY(-11px) scale(1.01) rotate(1deg); 
+  }
+  75% { 
+    transform: translateY(-5px) scale(1.03) rotate(2deg); 
+  }
+}
+
+.animate-float-left {
+  animation: float-left 4s ease-in-out infinite;
+}
+
+.animate-float-center {
+  animation: float-center 4s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: float-right 4s ease-in-out infinite;
 }
