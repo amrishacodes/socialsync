@@ -30,7 +30,7 @@ export default function BrandsMarquee() {
         <h2 className="text-heading text-[var(--text-primary)] mb-12 text-center">Trusted by  <span className="gradient-word">10+ brands </span>we have scaled and amplified.</h2>
       </div>
       <Marquee speed={40} gradient={false} pauseOnHover={false} className="marquee">
-        {brands.map((brand, index) => (
+        {brands.map((brand) => (
           <div key={brand.name} className="flex items-center gap-6 md:gap-12 mx-6 md:mx-16">
             <a 
               href={brand.url}

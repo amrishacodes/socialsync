@@ -72,7 +72,7 @@ export default function TermsPage() {
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>SocialSync will manage advertising campaigns on third-party platforms (Facebook, Instagram, LinkedIn, Google, etc.).</li>
             <li>We are not responsible for downtime, errors, or policy changes on these platforms.</li>
-            <li>The client remains responsible for adhering to each platform's terms of service.</li>
+            <li>The client remains responsible for adhering to each platform&apos;s terms of service.</li>
           </ul>
         </section>
 
@@ -87,7 +87,7 @@ export default function TermsPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold text-[var(--text-primary)] border-b border-black/10 pb-2">9. Termination</h2>
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>Either party may terminate this agreement with 30 days' written notice.</li>
+            <li>Either party may terminate this agreement with 30 days&apos; written notice.</li>
             <li>Upon termination, outstanding fees must be paid immediately.</li>
             <li>Content and strategies created up to the termination date will be delivered upon settlement of all dues.</li>
           </ul>
@@ -105,7 +105,7 @@ export default function TermsPage() {
 
         <div className="bg-[var(--accent)]/10 p-6 rounded-2xl border border-[var(--accent)]/20">
           <p className="text-lg font-medium text-[var(--text-primary)]">
-            By engaging SocialSync's services, you acknowledge that you have read, understood, and agreed to these Terms & Conditions.
+            By engaging SocialSync&apos;s services, you acknowledge that you have read, understood, and agreed to these Terms & Conditions.
           </p>
         </div>
       </div>

@@ -40,7 +40,7 @@ export default function TestimonialsMarquee() {
               onMouseLeave={() => setPaused(false)}
               className="mx-4 md:mx-10 w-[280px] md:w-[400px] min-h-[240px] md:h-[300px] p-5 md:p-6 my-4 rounded-3xl bg-white/70 backdrop-blur-sm border border-black/10 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:border-amber-600/50 flex flex-col justify-between"
             >
-              <p className="text-body text-sm md:text-lg leading-relaxed">"{t.text}"</p>
+              <p className="text-body text-sm md:text-lg leading-relaxed">&ldquo;{t.text}&rdquo;</p>
               <div className="mt-4 text-caption font-medium text-amber-700">{t.name} — {t.role}</div>
             </div>
           ))}

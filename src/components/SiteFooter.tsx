@@ -14,8 +14,8 @@ export default function SiteFooter() {
     <footer id="contact" className="border-t border-black/10 bg-white/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 py-14 md:py-20 grid md:grid-cols-2 gap-10 md:gap-16 items-start">
         <div className="space-y-6">
-          <h3 className="text-heading text-[var(--text-primary) ] gradient-word">Let's build your social advantage</h3>
-          <p className="text-body text-lg">Tell us about your brand. We'll reply within 24 hours.</p>
+          <h3 className="text-heading text-[var(--text-primary) ] gradient-word">Let&apos;s build your social advantage</h3>
+          <p className="text-body text-lg">Tell us about your brand. We&apos;ll reply within 24 hours.</p>
           <div className="flex gap-6 items-center">
             <a href="https://www.instagram.com/_thesocialsync?igsh=ZmNtdmhqdWUxZ2ho" target="_blank" rel="noreferrer" className="group flex items-center gap-2 text-sm font-medium hover:text-[var(--accent)] transition-colors text-[var(--text-secondary)]">
               <svg className="w-5 h-5 fill-[var(--accent)] group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
@@ -61,8 +61,9 @@ export default function SiteFooter() {
               setName("");
               setEmail("");
               setMessage("");
-            } catch (err: any) {
-              setStatus({ type: "error", text: err?.message || "Something went wrong." });
+            } catch (err: unknown) {
+              const error = err instanceof Error ? err : new Error("Something went wrong");
+              setStatus({ type: "error", text: error.message || "Something went wrong." });
             } finally {
               setIsSending(false);
             }

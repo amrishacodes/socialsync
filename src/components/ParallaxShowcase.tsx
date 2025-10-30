@@ -57,20 +57,6 @@ export default function ParallaxShowcase() {
     return () => observer.disconnect();
   }, []);
 
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-    setIsAutoPlaying(false);
-    // Resume auto-play after 10 seconds
-    setTimeout(() => setIsAutoPlaying(true), 4000);
-  };
-
-  const nextSlide = () => {
-    goToSlide((currentSlide + 1) % imageGroups.length);
-  };
-
-  const prevSlide = () => {
-    goToSlide((currentSlide - 1 + imageGroups.length) % imageGroups.length);
-  };
 
   return (
     <section 

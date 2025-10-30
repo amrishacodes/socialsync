@@ -72,13 +72,14 @@ export default function ServicesGrid() {
       }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    const currentSection = sectionRef.current;
+    if (currentSection) {
+      observer.observe(currentSection);
     }
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (currentSection) {
+        observer.unobserve(currentSection);
       }
     };
   }, []);
@@ -101,7 +102,7 @@ export default function ServicesGrid() {
             Services we Offer
           </h2>
           <p className="text-lg text-[var(--text-secondary)] max-w-3xl mx-auto leading-relaxed pt-5">
-            At SocialSync, we don't just manage your social media — we help your brand create meaningful connections, grow its digital presence, and convert engagement into real results.
+            At SocialSync, we don&apos;t just manage your social media — we help your brand create meaningful connections, grow its digital presence, and convert engagement into real results.
           </p>
         </div>
 

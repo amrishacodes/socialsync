@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     const contents = [
       {
         role: 'user',
-        parts: [{ text: `${systemPrompt}\n\nConversation history: ${conversation.map((msg: any) => `${msg.role}: ${msg.content}`).join('\n')}\n\nCurrent message: ${message}` }]
+        parts: [{ text: `${systemPrompt}\n\nConversation history: ${conversation.map((msg: { role: string; content: string }) => `${msg.role}: ${msg.content}`).join('\n')}\n\nCurrent message: ${message}` }]
       }
     ];
 
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
         console.log('Gemini API response status:', geminiResponse.status);
 
         const textBody = await geminiResponse.text();
-        let geminiData: any = null;
+        let geminiData: { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> } | null = null;
         try { geminiData = textBody ? JSON.parse(textBody) : null; } catch {}
 
         if (geminiResponse.ok) {
